@@ -1,0 +1,173 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the Retail Analysis.xlsx import: same column names, small sample */
+5          data work.Retail_Analysis;
+6            input Row_ID Sales Quantity Discount Profit Shipping_Cost;
+7            datalines;
+48         ;
+49         run;
+
+NOTE: The data set WORK.RETAIL_ANALYSIS has 40 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         PROC CONTENTS DATA=WORK.Retail_Analysis;
+52         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         PROC PRINT DATA=Retail_Analysis;
+55         RUN;
+
+NOTE: There were 40 observations read from the data set WORK.RETAIL_ANALYSIS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         PROC CORR DATA = Retail_Analysis;
+58         RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         /* 4. Create a new data set with exponential, cube, squared, and log values for each variable */
+61
+62
+63         DATA QUANTITY;
+64         SET Retail_Analysis;
+65         Quantity_exp = exp(Quantity);
+66         Quantity_Cube = Quantity*Quantity*Quantity;
+67         Quantity_SQ = Quantity*Quantity;
+68         Quantity_Log = log(Quantity);
+69         RUN;
+
+NOTE: There were 40 observations read from the data set WORK.RETAIL_ANALYSIS.
+NOTE: The data set WORK.QUANTITY has 40 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+70
+71         DATA DISCOUNT;
+72         SET Retail_Analysis;
+73         Discount_exp = exp(Discount);
+74         Discount_Cube = Discount*Discount*Discount;
+75         Discount_SQ = Discount*Discount;
+76         Discount_Log = log(Discount);
+77         RUN;
+
+NOTE: There were 40 observations read from the data set WORK.RETAIL_ANALYSIS.
+NOTE: The data set WORK.DISCOUNT has 40 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+78
+79         DATA PROFIT;
+80         SET Retail_Analysis;
+81         Profit_exp = exp(Profit);
+82         Profit_Cube = Profit*Profit*Profit;
+83         Profit_SQ = Profit*Profit;
+84         Profit_Log = log(Profit);
+85         RUN;
+
+NOTE: There were 40 observations read from the data set WORK.RETAIL_ANALYSIS.
+NOTE: The data set WORK.PROFIT has 40 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+86
+87         DATA SHIPPING_COST;
+88         SET Retail_Analysis;
+89         Shipping_Cost_exp = exp(Shipping_Cost);
+90         Shipping_Cost_Cube = Shipping_Cost*Shipping_Cost*Shipping_Cost;
+91         Shipping_Cost_SQ = Shipping_Cost*Shipping_Cost;
+92         Shipping_Cost_Log = log(Shipping_Cost);
+93         RUN;
+
+NOTE: There were 40 observations read from the data set WORK.RETAIL_ANALYSIS.
+NOTE: The data set WORK.SHIPPING_COST has 40 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+94
+95         /* Data Preparation */
+96
+97         /* Step 2: Create a new variable Total_Sales = sales*quantity*/
+98
+99         DATA Retail_Analysis;
+100        set Retail_Analysis;
+101        Total_Sales = sales*quantity;
+102        run;
+
+NOTE: There were 40 observations read from the data set WORK.RETAIL_ANALYSIS.
+NOTE: The data set WORK.RETAIL_ANALYSIS has 40 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+103
+104        /* Step 3: Now predict total_sales */
+105
+106        PROC REG DATA=Retail_Analysis;
+107        MODEL Total_Sales= Quantity Discount Profit Shipping_Cost;
+108        run;
+109
+110        /* Step 4 */
+111
+112        PROC REG DATA=Retail_Analysis;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113        MODEL Total_Sales= Quantity Discount Profit ;
+114        run;
+115
+116        /* Step 5: Discount is insignificant in the results. Drop discount and rerun model */
+117        /* Below model if final model with quantity and profit as significant variables
+118        and Adj Rsquare as .88 i.e 88% accuracy*/
+119
+120        PROC REG DATA=Retail_Analysis;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121        MODEL Total_Sales= Quantity Profit ;
+122        run;
+123
+124        PROC REG DATA=Retail_Analysis;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125        MODEL Total_Sales= Quantity Profit ;
+126        output out = _SalesPrediction p=Predicted_Total_Sales;
+127        run;
+NOTE: The data set WORK._SALESPREDICTION has 40 observations and 8 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

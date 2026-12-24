@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-24T17:50:36.366084Z",
+  "_captured_run_id": "r_c01ca81bf29b4a248cef9d3ec0cb312d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.RETAIL_ANALYSIS has 40 observations and 6 variables.",
+    "NOTE: PROCEDURE REG used (Total process time):",
+    "NOTE: PROCEDURE CORR used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,259 @@
+                                                   The Jenner System             17:50 Thursday, December 24, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.RETAIL_ANALYSIS    Observations          40
+                         Member Type          DATA                    Variables             6
+                         Engine               PARQUET                 Indexes               0
+                         Created              12/24/2026 17:50:28     Observation Length    48
+                         Last Modified        12/24/2026 17:50:28     Deleted Observations  0
+                         Protection                                   Compressed            NO
+                         Data Set Type                                Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    169
+Filename            /tmp/work/r_c01ca81bf29b4a248cef9d3ec0cb312d/work/768d14e4-4750-4b04-8ea6-392c6893d725/retail_analys
+                    is.parquet
+Release Created     1.5.148
+Host Created        LINUX
+Inode Number        16548023
+Access Permission   rw-r--r--
+File Size (bytes)   5450
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                           #    Variable         Type    Len
+
+                                           4    Discount         Num       8
+                                           5    Profit           Num       8
+                                           3    Quantity         Num       8
+                                           1    Row_ID           Num       8
+                                           2    Sales            Num       8
+                                           6    Shipping_Cost    Num       8
+
+
+                                                   The Jenner System             17:50 Thursday, December 24, 2026     2
+
+                                 Row_                                                Shipping_
+                          Obs     ID      Sales    Quantity    Discount    Profit       Cost
+
+                            1      1     316.86        8         0.29       50.39      12.61
+                            2      2     253.30       13         0.27       44.87       9.80
+                            3      3     246.27        9         0.33       39.44      44.73
+                            4      4     336.05       11         0.13       38.85      52.95
+                            5      5     143.99       10         0.09       29.59      15.17
+                            6      6      52.30        5         0.20        5.48      33.75
+                            7      7     139.81       14         0.09       27.30       5.61
+                            8      8     341.70       13         0.07       81.51      51.07
+                            9      9     365.90        1         0.11        9.98      24.75
+                           10     10     315.83        2         0.28        7.25      20.96
+                           11     11     288.67        7         0.06       20.44      29.98
+                           12     12     213.37       11         0.26       71.34      26.02
+                           13     13     396.22        7         0.07       29.95      58.53
+                           14     14      27.46       10         0.20        6.75      36.72
+                           15     15      75.62       10         0.05       11.30      37.20
+                           16     16      48.23       14         0.17       10.39       2.41
+                           17     17      68.34        6         0.18       10.91       9.44
+                           18     18     138.11        7         0.13       14.75      43.94
+                           19     19     230.49        3         0.33       15.74      29.73
+                           20     20      61.44        2         0.20        1.02      44.78
+                           21     21     363.83        7         0.17       50.60      55.86
+                           22     22     232.56        2         0.11       13.27      17.89
+                           23     23     122.29        4         0.30        6.61      11.81
+                           24     24      70.00        6         0.28        9.59      58.86
+                           25     25     242.09       11         0.33       31.32       2.55
+                           26     26      32.75        6         0.32        1.77       5.44
+                           27     27      47.52        5         0.16        3.74       4.10
+                           28     28     321.44       12         0.34       95.00      41.58
+                           29     29      31.50        2         0.25        1.00      40.24
+                           30     30      47.45        7         0.25        1.62      16.55
+                           31     31     375.02        7         0.32       62.44      28.56
+                           32     32     215.52        9         0.08       28.96       2.80
+                           33     33     253.51       12         0.07       84.96       2.16
+                           34     34      96.98        5         0.13        8.93      40.11
+                           35     35     144.25        8         0.24       25.10      26.71
+                           36     36     166.08       13         0.14       45.67       9.47
+                           37     37     342.51        8         0.19       69.08      17.69
+                           38     38     124.56        3         0.07        4.82      38.11
+                           39     39     338.86        8         0.32       80.07       5.87
+                           40     40      35.77        1         0.19        1.29      19.58
+
+
+                                                   The Jenner System             17:50 Thursday, December 24, 2026     3
+
+                                                   The CORR Procedure
+
+                       6  Variables:  Row_ID   Sales    Quantity Discount Profit   Shipping_Cost
+
+
+                                                   Simple Statistics
+
+                  Variable              N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                  Row_ID               40    20.50000    11.69045   820.00000     1.00000    40.00000
+                  Sales                40   191.61125   121.01540        7664    27.46000   396.22000
+                  Quantity             40     7.47500     3.79600   299.00000     1.00000    14.00000
+                  Discount             40     0.19425     0.09405     7.77000     0.05000     0.34000
+                  Profit               40    28.82725    27.24659        1153     1.00000    95.00000
+                  Shipping_Cost        40    25.90225    17.59538        1036     2.16000    58.86000
+
+
+                                        Pearson Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                                Row_ID         Sales      Quantity      Discount        Profit  Shipping_Cost
+
+           Row_ID              1.00000      -0.19113      -0.22910       0.08174       0.03565       -0.19728
+                                              0.2374        0.1550        0.6161        0.8271         0.2224
+
+           Sales              -0.19113       1.00000       0.17425       0.01543       0.68792        0.16140
+                                0.2374                      0.2822        0.9247        <.0001         0.3198
+
+           Quantity           -0.22910       0.17425       1.00000      -0.10347       0.58945       -0.17880
+                                0.1550        0.2822                      0.5252        <.0001         0.2696
+
+           Discount            0.08174       0.01543      -0.10347       1.00000       0.11033       -0.10723
+                                0.6161        0.9247        0.5252                      0.4979         0.5102
+
+           Profit              0.03565       0.68792       0.58945       0.11033       1.00000       -0.01092
+                                0.8271        <.0001        <.0001        0.4979                       0.9467
+
+           Shipping_Cost      -0.19728       0.16140      -0.17880      -0.10723      -0.01092        1.00000
+                                0.2224        0.3198        0.2696        0.5102        0.9467
+
+                                                   The Jenner System             17:50 Thursday, December 24, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   4  52012615  13003154     49.24    <.0001
+                           Error                  35   9242040    264058                    
+                           Corrected Total        39  61254656                              
+
+                               Root MSE           513.86603    R-Square            0.8491
+                               Dependent Mean    1510.33850    Adj R-Sq            0.8319
+                               Coeff Var           34.02324
+
+                                                  Parameter Estimates                        
+
+                                                     Parameter   Standard                    
+                           Variable             DF    Estimate      Error   t Value  Pr > |t|
+                           -------------  --------  ----------  ---------  --------  --------
+                           Intercept             1  -260.03906  325.81093     -0.80    0.4302
+                           Quantity              1    86.05302   28.28985      3.04    0.0044
+                           Discount              1  -584.21092  911.85666     -0.64    0.5259
+                           Profit                1    34.13112    3.87087      8.82    <.0001
+                           Shipping_Cost         1     9.91063    4.84836      2.04    0.0485
+
+
+                                                   The Jenner System             17:50 Thursday, December 24, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   3  50909264  16969755     59.05    <.0001
+                           Error                  36  10345392    287372                    
+                           Corrected Total        39  61254656                              
+
+                               Root MSE           536.07089    R-Square            0.8311
+                               Dependent Mean    1510.33850    Adj R-Sq            0.8170
+                               Coeff Var           35.49343
+
+                                                  Parameter Estimates                      
+
+                                                   Parameter   Standard                    
+                             Variable         DF    Estimate      Error   t Value  Pr > |t|
+                             ---------  --------  ----------  ---------  --------  --------
+                             Intercept         1   124.48702  277.51436      0.45    0.6564
+                             Quantity          1    72.02795   28.63117      2.52    0.0165
+                             Discount          1  -879.77729  939.22364     -0.94    0.3552
+                             Profit            1    35.32558    3.99186      8.85    <.0001
+
+
+                                                   The Jenner System             17:50 Thursday, December 24, 2026     6
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2  50657118  25328559     88.43    <.0001
+                           Error                  37  10597538    286420                    
+                           Corrected Total        39  61254656                              
+
+                               Root MSE           535.18216    R-Square            0.8270
+                               Dependent Mean    1510.33850    Adj R-Sq            0.8176
+                               Coeff Var           35.43458
+
+                                                  Parameter Estimates                     
+
+                                                  Parameter   Standard                    
+                             Variable         DF   Estimate      Error   t Value  Pr > |t|
+                             ---------  --------  ---------  ---------  --------  --------
+                             Intercept         1  -65.50102  189.09569     -0.35    0.7310
+                             Quantity          1   77.65680   27.94704      2.78    0.0085
+                             Profit            1   34.52827    3.89359      8.87    <.0001
+
+
+                                                   The Jenner System             17:50 Thursday, December 24, 2026     7
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Total_Sales                                             
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2  50657118  25328559     88.43    <.0001
+                           Error                  37  10597538    286420                    
+                           Corrected Total        39  61254656                              
+
+                               Root MSE           535.18216    R-Square            0.8270
+                               Dependent Mean    1510.33850    Adj R-Sq            0.8176
+                               Coeff Var           35.43458
+
+                                                  Parameter Estimates                     
+
+                                                  Parameter   Standard                    
+                             Variable         DF   Estimate      Error   t Value  Pr > |t|
+                             ---------  --------  ---------  ---------  --------  --------
+                             Intercept         1  -65.50102  189.09569     -0.35    0.7310
+                             Quantity          1   77.65680   27.94704      2.78    0.0085
+                             Profit            1   34.52827    3.89359      8.87    <.0001
+
