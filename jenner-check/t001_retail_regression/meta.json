@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_retail_regression",
+  "source_file": "Project_Retail Analysis.sas",
+  "source_blob_sha": "6c056c9bf46eb38528dc8074851a21ce228dc2e7",
+  "source_commit": "98b47b7d3672ca03371e3d806008ff641da5ba5b",
+  "notes": "Everything after the PROC IMPORT step runs as written (CONTENTS, PRINT, CORR, the transform DATA steps, Total_Sales and the four PROC REG models). The xlsx import is replaced in autoexec.sas by a 40-row inline sample with the same column names; the stray ':' after the Step 4 comment is dropped."
+}
